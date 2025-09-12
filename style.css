@@ -1,0 +1,65 @@
+body {
+    background-image: url(img.avif);
+    height: 100vh;
+    margin: 0;
+    background-position: center;
+    background-size: cover;
+}
+
+.heading {
+    padding-top: 30px;
+    display: flex;
+    font-size: 50px;
+    font-weight: bolder;
+    justify-content: center;
+    color: rgb(3, 49, 90);
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* allows buttons to move to next line on smaller screens */
+}
+
+.buttons img {
+    border-radius: 50%;
+    width: 200px;
+    height: auto;
+    transition: all 0.3s ease-in-out; /* smooth resizing */
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-size: 24px; /* default size for big screens */
+}
+
+.result .score,
+.result .results {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 600px) {
+    .heading {
+        font-size: 28px;   /* smaller heading */
+        padding-top: 15px;
+    }
+
+    .buttons img {
+        width: 120px;   /* smaller buttons */
+    }
+
+    .result {
+        font-size: 16px; /* smaller score/result text */
+    }
+}

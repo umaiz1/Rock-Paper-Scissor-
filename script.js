@@ -21,56 +21,73 @@ function getuserschoice() {
 
 
 function playRound(humanChoice, computerChoice) {
+
+    const results= document.querySelector(".results");
+    results.setAttribute("style", "font-size:30px; font-weight:bold;")
+    
     if (humanChoice === "rock" && computerChoice === "rock" ||
         humanChoice === "paper" && computerChoice === "paper" ||
         humanChoice === "scissors" && computerChoice === "scissors") {
-     console.log("Tie");
+     results.textContent="Tie";
     }
     else if (humanChoice === "rock" && computerChoice === "scissors") {
-      console.log("You Won, Rock Beats Scissors");
+      results.textContent="You Won, Rock Beats Scissors"
       humanscore++;
   
     }
     else if (humanChoice === "scissors" && computerChoice === "paper") {
- console.log("You won, Scissors beats Paper");
+results.textContent="You won, Scissors beats Paper"
  humanscore++;
 
     }
     else if (humanChoice === "paper" && computerChoice === "rock") {
- console.log("You won, Paper beats Rock");
+results.textContent="You won, Paper beats Rock";
   humanscore++;
    
     }
-    else if (humanChoice!=="rock"&&humanChoice!=="paper"&&humanChoice!=="scissors"){
-        console.log("Invalid choice bhoosri ky!");
-
-    }
     else {
- console.log("Computer Won");
+ results.textContent="Computer Won";
  computerscore++;
 
     }
+    const score= document.querySelector(".score");
+score.textContent=`Your score is ${humanscore} and computer score is ${computerscore}`;
+score.setAttribute("style","font-size:30px; font-weight:bold;")
+if (humanscore===5 ){
+    results.textContent="You Won the Game" 
+    rockbtn.disabled = true;
+    paperbtn.disabled = true;
+    scissorsbtn.disabled = true;
+    const text= document.querySelector(".text");
+text.textContent="Refresh to restart"
+text.setAttribute("style", "font-size:20px; font-weight:bold;")
+      
+}
+else if (computerscore===5){
+    results.textContent="Computer Won the Game ";
+    rockbtn.disabled = true;
+    paperbtn.disabled = true;
+    scissorsbtn.disabled = true;
+    const text= document.querySelector(".text");
+text.textContent="Refresh to restart"
+text.setAttribute("style", "font-size:20px; font-weight:bold;")
+}
+
+
 }
 let humanscore = 0;
 let computerscore = 0;
 
-function playGame() {
+const rockbtn= document.querySelector("#rock");
+const paperbtn= document.querySelector("#paper");
+const scissorsbtn=document.querySelector("#scissors");
+rockbtn.addEventListener("click", ()=>playRound("rock", getcomputerchoice()));
+paperbtn.addEventListener("click",()=> playRound("paper", getcomputerchoice()));
+scissorsbtn.addEventListener("click",()=> playRound("scissors", getcomputerchoice()));
 
-    playRound(getuserschoice(), getcomputerchoice());  // Fresh choices
-    playRound(getuserschoice(), getcomputerchoice());  
-    playRound(getuserschoice(), getcomputerchoice());  
-    playRound(getuserschoice(), getcomputerchoice());  
-    playRound(getuserschoice(), getcomputerchoice());
-    if (humanscore>computerscore) {
-        console.log("You Won the Game");
-    }
-    else if(computerscore>humanscore){
-        console.log("Computer Won the game");
-    }
-    else{
-        console.log("Game Tied!")
-    }
-    
-}
-playGame();
+
+
+
+
+
 
